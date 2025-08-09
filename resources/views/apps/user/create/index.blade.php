@@ -1,0 +1,56 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="mb-4">
+    <h1 class="h3 text-gray-800">Add New Operator</h1>
+</div>
+
+@if(session('success'))
+<div class="alert alert-success">{{ session('success') }}</div>
+@endif
+@if(session('error'))
+<div class="alert alert-danger">{{ session('error') }}</div>
+@endif
+
+<div class="card shadow">
+    <div class="card-body">
+        <form action="{{ route('user.store') }}" method="POST">
+            @csrf
+
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" value="{{ old('name') }}" class="form-control" required>
+                @error('name') <div class="text-danger small">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" value="{{ old('username') }}" class="form-control" required>
+                @error('username') <div class="text-danger small">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" value="{{ old('email') }}" class="form-control" required>
+                @error('email') <div class="text-danger small">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+                @error('password') <div class="text-danger small">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" name="password_confirmation" class="form-control" required>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="{{ route('user.index') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
